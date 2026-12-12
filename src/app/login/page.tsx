@@ -138,10 +138,6 @@ export default function LoginPage() {
             <button type="submit" className="btn btn-primary w-full" disabled={sedang === "form"}>
               {sedang === "form" ? "Memeriksa…" : "Masuk"}
             </button>
-            <p className="text-[11px] leading-relaxed text-muted">
-              Akun dibuat lewat skrip seed (<code>npm run seed</code>). Hubungi pemilik bila belum punya
-              akses.
-            </p>
           </form>
         ) : (
           <div className="mt-5 space-y-3">
