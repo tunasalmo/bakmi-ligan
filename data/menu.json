@@ -1,0 +1,290 @@
+{
+  "sumber": "menu-bakmie-ligan.md",
+  "items": [
+    {
+      "nama": "Bakmie Ayam",
+      "kategori": "Aneka Bakmie",
+      "harga": 15000
+    },
+    {
+      "nama": "Bakmie Yamin",
+      "kategori": "Aneka Bakmie",
+      "harga": 15000
+    },
+    {
+      "nama": "Bakmie Spesial",
+      "kategori": "Aneka Bakmie",
+      "harga": 18000
+    },
+    {
+      "nama": "Bakmie Bakso",
+      "kategori": "Aneka Bakmie",
+      "harga": 18000
+    },
+    {
+      "nama": "Bakmie Pangsit Rebus",
+      "kategori": "Aneka Bakmie",
+      "harga": 18000
+    },
+    {
+      "nama": "Bakmie Komplit",
+      "kategori": "Aneka Bakmie",
+      "harga": 21000
+    },
+    {
+      "nama": "Bakmie Spesial Ligan",
+      "kategori": "Aneka Bakmie",
+      "harga": 18000
+    },
+    {
+      "nama": "Bakmie Spesial Bakso",
+      "kategori": "Aneka Bakmie",
+      "harga": 21000
+    },
+    {
+      "nama": "Bakmie Spesial Pangsit",
+      "kategori": "Aneka Bakmie",
+      "harga": 21000
+    },
+    {
+      "nama": "Bakmie Spesial Komplit",
+      "kategori": "Aneka Bakmie",
+      "harga": 25000
+    },
+    {
+      "nama": "Bakmie Goreng",
+      "kategori": "Aneka Bakmie",
+      "harga": 20000
+    },
+    {
+      "nama": "Bakmie Goreng Spesial",
+      "kategori": "Aneka Bakmie",
+      "harga": 25000
+    },
+    {
+      "nama": "Bakmie Goreng Seafood",
+      "kategori": "Aneka Bakmie",
+      "harga": 25000
+    },
+    {
+      "nama": "Bakmie Goreng Komplit",
+      "kategori": "Aneka Bakmie",
+      "harga": 30000
+    },
+    {
+      "nama": "Bakmie Lo Mie",
+      "kategori": "Aneka Bakmie",
+      "harga": 25000
+    },
+    {
+      "nama": "Bakmie Capcay",
+      "kategori": "Aneka Bakmie",
+      "harga": 24000
+    },
+    {
+      "nama": "Bakmie Ayam Cah Jamur",
+      "kategori": "Aneka Bakmie",
+      "harga": 24000
+    },
+    {
+      "nama": "Bakmie Ayam Cah Cabe",
+      "kategori": "Aneka Bakmie",
+      "harga": 24000
+    },
+    {
+      "nama": "Yi Fu Mie",
+      "kategori": "Aneka Bakmie",
+      "harga": 25000
+    },
+    {
+      "nama": "Kwetiau Ayam",
+      "kategori": "Aneka Kwetiau",
+      "harga": 15000
+    },
+    {
+      "nama": "Kwetiau Spesial",
+      "kategori": "Aneka Kwetiau",
+      "harga": 18000
+    },
+    {
+      "nama": "Kwetiau Bakso",
+      "kategori": "Aneka Kwetiau",
+      "harga": 18000
+    },
+    {
+      "nama": "Kwetiau Pangsit Rebus",
+      "kategori": "Aneka Kwetiau",
+      "harga": 18000
+    },
+    {
+      "nama": "Kwetiau Komplit",
+      "kategori": "Aneka Kwetiau",
+      "harga": 21000
+    },
+    {
+      "nama": "Kwetiau Spesial Ligan",
+      "kategori": "Aneka Kwetiau",
+      "harga": 18000
+    },
+    {
+      "nama": "Kwetiau Spesial Bakso",
+      "kategori": "Aneka Kwetiau",
+      "harga": 21000
+    },
+    {
+      "nama": "Kwetiau Spesial Pangsit",
+      "kategori": "Aneka Kwetiau",
+      "harga": 21000
+    },
+    {
+      "nama": "Kwetiau Spesial Komplit",
+      "kategori": "Aneka Kwetiau",
+      "harga": 25000
+    },
+    {
+      "nama": "Nasi Putih",
+      "kategori": "Aneka Nasi",
+      "harga": 5000
+    },
+    {
+      "nama": "Nasi Goreng",
+      "kategori": "Aneka Nasi",
+      "harga": 20000
+    },
+    {
+      "nama": "Nasi Goreng Spesial",
+      "kategori": "Aneka Nasi",
+      "harga": 25000
+    },
+    {
+      "nama": "Nasi Goreng Seafood",
+      "kategori": "Aneka Nasi",
+      "harga": 25000
+    },
+    {
+      "nama": "Nasi Goreng Komplit",
+      "kategori": "Aneka Nasi",
+      "harga": 30000
+    },
+    {
+      "nama": "Nasi Goreng Kampung",
+      "kategori": "Aneka Nasi",
+      "harga": 20000
+    },
+    {
+      "nama": "Nasi Ayam Cah Cabe",
+      "kategori": "Aneka Nasi",
+      "harga": 24000
+    },
+    {
+      "nama": "Nasi Ayam Cah Jamur",
+      "kategori": "Aneka Nasi",
+      "harga": 24000
+    },
+    {
+      "nama": "Nasi Capcay",
+      "kategori": "Aneka Nasi",
+      "harga": 24000
+    },
+    {
+      "nama": "Capcay",
+      "kategori": "Lain-lainnya",
+      "harga": 25000
+    },
+    {
+      "nama": "Capcay Seafood",
+      "kategori": "Lain-lainnya",
+      "harga": 27000
+    },
+    {
+      "nama": "Sapo Tahu",
+      "kategori": "Lain-lainnya",
+      "harga": 30000
+    },
+    {
+      "nama": "Fu Yung Hai",
+      "kategori": "Lain-lainnya",
+      "harga": 30000
+    },
+    {
+      "nama": "Pangsit Goreng (5 pcs)",
+      "kategori": "Lain-lainnya",
+      "harga": 15000
+    },
+    {
+      "nama": "Pangsit Kuah",
+      "kategori": "Lain-lainnya",
+      "harga": 18000
+    },
+    {
+      "nama": "Bakso Pangsit Kuah",
+      "kategori": "Lain-lainnya",
+      "harga": 18000
+    },
+    {
+      "nama": "Ayam Cah Cabe",
+      "kategori": "Lain-lainnya",
+      "harga": 24000
+    },
+    {
+      "nama": "Ayam Cah Jamur",
+      "kategori": "Lain-lainnya",
+      "harga": 24000
+    },
+    {
+      "nama": "Ayam Goreng Mentega",
+      "kategori": "Lain-lainnya",
+      "harga": 35000
+    },
+    {
+      "nama": "Es Teh Manis",
+      "kategori": "Minuman",
+      "harga": 5000
+    },
+    {
+      "nama": "Es Teh Tawar",
+      "kategori": "Minuman",
+      "harga": 3000
+    },
+    {
+      "nama": "Teh Manis Panas",
+      "kategori": "Minuman",
+      "harga": 5000
+    },
+    {
+      "nama": "Teh Tawar Panas",
+      "kategori": "Minuman",
+      "harga": 2000
+    },
+    {
+      "nama": "Lemon Tea",
+      "kategori": "Minuman",
+      "harga": 10000
+    },
+    {
+      "nama": "Es Jeruk",
+      "kategori": "Minuman",
+      "harga": 10000
+    },
+    {
+      "nama": "Air Mineral",
+      "kategori": "Minuman",
+      "harga": 5000
+    },
+    {
+      "nama": "Es Batu",
+      "kategori": "Minuman",
+      "harga": 1000
+    },
+    {
+      "nama": "Kopi Hitam",
+      "kategori": "Minuman",
+      "harga": 5000
+    },
+    {
+      "nama": "Ice Coffee",
+      "kategori": "Minuman",
+      "harga": 8000
+    }
+  ]
+}
