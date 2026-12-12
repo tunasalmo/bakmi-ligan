@@ -106,6 +106,8 @@ npm run validate:sql
   memakai `Intl` dengan `timeZone: "Asia/Jakarta"`.
 - **Menu tidak dihapus** kalau sudah pernah dipesan — cukup dinonaktifkan (`aktif = false`).
 - **Format uang** `Rp 25.000` dengan angka tabular.
+- **Tipografi**: Bree Serif untuk judul dan Nunito Sans untuk antarmuka. Keduanya disimpan lokal
+  dan berlisensi SIL Open Font License 1.1; salinan lisensi ada di `public/fonts/OFL.txt`.
 
 ## Deploy
 

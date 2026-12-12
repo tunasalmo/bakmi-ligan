@@ -1,37 +1,30 @@
 @font-face {
-  font-family: "Fraunces";
+  font-family: "Bree Serif";
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url("/fonts/fraunces-400.woff2") format("woff2");
+  src: url("/fonts/bree-serif-400.woff2") format("woff2");
 }
 @font-face {
-  font-family: "Fraunces";
-  font-style: normal;
-  font-weight: 600;
-  font-display: swap;
-  src: url("/fonts/fraunces-600.woff2") format("woff2");
-}
-@font-face {
-  font-family: "Karla";
+  font-family: "Nunito Sans";
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url("/fonts/karla-400.woff2") format("woff2");
+  src: url("/fonts/nunito-sans-400.woff2") format("woff2");
 }
 @font-face {
-  font-family: "Karla";
+  font-family: "Nunito Sans";
   font-style: normal;
   font-weight: 500;
   font-display: swap;
-  src: url("/fonts/karla-500.woff2") format("woff2");
+  src: url("/fonts/nunito-sans-500.woff2") format("woff2");
 }
 @font-face {
-  font-family: "Karla";
+  font-family: "Nunito Sans";
   font-style: normal;
   font-weight: 700;
   font-display: swap;
-  src: url("/fonts/karla-700.woff2") format("woff2");
+  src: url("/fonts/nunito-sans-700.woff2") format("woff2");
 }
 
 @tailwind base;
@@ -39,8 +32,8 @@
 @tailwind utilities;
 
 :root {
-  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
-  --font-sans: "Karla", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Bree Serif", Georgia, "Times New Roman", serif;
+  --font-sans: "Nunito Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   --glass-surface: rgba(255, 251, 246, 0.72);
   --glass-border: rgba(255, 255, 255, 0.78);
 }
