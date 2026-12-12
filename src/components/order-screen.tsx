@@ -151,7 +151,7 @@ export function OrderScreen() {
             </p>
           </div>
 
-          <div className="-mx-4 mt-3 flex gap-2 overflow-x-auto px-4 pb-1">
+          <div className="mt-3 flex flex-wrap gap-2">
             {[SEMUA, ...KATEGORI].map((k) => (
               <button
                 key={k}
@@ -230,22 +230,29 @@ export function OrderScreen() {
         <aside className="mt-8 hidden lg:sticky lg:top-24 lg:mt-0 lg:block">{isiKeranjang}</aside>
       </div>
 
-      {/* Bar keranjang untuk ponsel */}
-      <div className="fixed inset-x-0 bottom-14 z-30 border-t border-line bg-paper/95 px-4 py-2.5 backdrop-blur lg:hidden">
-        <button
-          type="button"
-          onClick={() => setSheet(true)}
-          className="flex w-full items-center justify-between gap-3"
+      <button
+        type="button"
+        onClick={() => setSheet(true)}
+        className="floating-cart lg:hidden"
+        aria-label={`Buka keranjang, ${banyakItem} item, total ${formatRupiah(total)}`}
+        title={`Keranjang · ${formatRupiah(total)}`}
+      >
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 24 24"
+          className="h-6 w-6"
+          fill="none"
+          stroke="currentColor"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          strokeWidth="1.8"
         >
-          <span className="text-sm">
-            Keranjang <span className="num text-muted">({banyakItem})</span>
-          </span>
-          <span className="flex items-center gap-3">
-            <span className="num text-base font-medium">{formatRupiah(total)}</span>
-            <span className="btn btn-primary btn-sm pointer-events-none">Lihat</span>
-          </span>
-        </button>
-      </div>
+          <path d="M3 4h2l2.2 11.2a2 2 0 0 0 2 1.6h8.9a2 2 0 0 0 1.9-1.5L22 8H6" />
+          <circle cx="10" cy="20" r="1" />
+          <circle cx="18" cy="20" r="1" />
+        </svg>
+        <span className="floating-cart-badge num">{banyakItem}</span>
+      </button>
 
       {sheet && (
         <div className="fixed inset-0 z-50 flex items-end justify-center lg:hidden">
