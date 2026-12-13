@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { useSession } from "./session-provider";
 import { formatRupiah, formatTanggal, todayWib } from "@/lib/format";
 import { rekapHarian } from "@/lib/rekap";
+import { unduhPdfRekap } from "@/lib/pdf-rekap";
 import { METODE_LABEL, TIPE_LABEL, type MetodeBayar, type Order } from "@/lib/types";
 
 export function DailyReport() {
@@ -12,6 +13,7 @@ export function DailyReport() {
   const [orders, setOrders] = useState<Order[]>([]);
   const [memuat, setMemuat] = useState(true);
   const [galat, setGalat] = useState<string | null>(null);
+  const [sedangPdf, setSedangPdf] = useState(false);
 
   const muat = useCallback(
     async (tgl: string) => {
@@ -93,6 +95,18 @@ export function DailyReport() {
     URL.revokeObjectURL(url);
   }
 
+  async function unduhPdf() {
+    setSedangPdf(true);
+    setGalat(null);
+    try {
+      await unduhPdfRekap(tanggal, orders, rekap);
+    } catch (e) {
+      setGalat(e instanceof Error ? e.message : "Gagal membuat laporan PDF.");
+    } finally {
+      setSedangPdf(false);
+    }
+  }
+
   const kartu = [
     { label: "Pesanan", nilai: String(rekap.jumlahPesanan), catatan: `${rekap.totalItem} item terjual` },
     { label: "Omzet lunas", nilai: formatRupiah(rekap.omzet), catatan: "hanya pesanan lunas" },
@@ -136,6 +150,14 @@ export function DailyReport() {
           disabled={!orders.length}
         >
           Ekspor CSV
+        </button>
+        <button
+          type="button"
+          className="btn btn-sm btn-primary"
+          onClick={() => void unduhPdf()}
+          disabled={memuat || sedangPdf}
+        >
+          {sedangPdf ? "Membuat PDF…" : "Ekspor PDF"}
         </button>
       </div>
 

@@ -14,6 +14,9 @@ Aplikasi sudah bisa dijalankan **tanpa** database: bila `.env.local` belum beris
 Supabase, aplikasi otomatis masuk **mode demo** — menu 57 item langsung tersedia dan semua data
 pesanan disimpan di `localStorage` browser. Cocok untuk mencoba alur dan presentasi.
 
+Rekap harian dapat diekspor ke CSV atau PDF formal. PDF berisi kop surat, ringkasan, rincian
+metode bayar, 5 menu terlaris, detail pesanan, serta header dan footer per halaman.
+
 Untuk pemakaian nyata, sambungkan project Supabase (langkah di bawah) lalu data pindah ke database.
 
 ## Menjalankan lokal
