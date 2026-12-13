@@ -48,13 +48,13 @@
     min-height: 100vh;
     background-color: #f5eee4;
     background-image:
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 240' fill='none'%3E%3Cg stroke='%238B5E3C' stroke-linecap='round' stroke-linejoin='round' stroke-width='5' opacity='.2'%3E%3Cpath d='M78 80c-14-13 12-22 0-36m42 36c-14-13 12-22 0-36m42 36c-14-13 12-22 0-36'/%3E%3Cpath d='M48 117c12 11 132 11 144 0M58 127c7 38 29 62 62 62s55-24 62-62M47 117h146'/%3E%3Cpath d='M73 144c16 9 78 9 94 0' stroke-dasharray='3 9'/%3E%3C/g%3E%3C/svg%3E"),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='82' height='82' viewBox='0 0 82 82' fill='none'%3E%3Cg stroke='%238B5E3C' stroke-linecap='round' stroke-linejoin='round' stroke-width='2.4' opacity='.18'%3E%3Cpath d='M25 27c-4-4 3-6 0-10m13 10c-4-4 3-6 0-10m13 10c-4-4 3-6 0-10'/%3E%3Cpath d='M16 39c4 4 42 4 46 0M19 42c2 12 9 20 20 20s18-8 20-20M15 39h48'/%3E%3Cpath d='M24 48c5 3 25 3 30 0' stroke-dasharray='2 4'/%3E%3C/g%3E%3C/svg%3E"),
       radial-gradient(ellipse at 12% 4%, rgba(201, 157, 111, 0.2), transparent 34rem),
       radial-gradient(ellipse at 95% 20%, rgba(170, 116, 74, 0.12), transparent 38rem),
       linear-gradient(135deg, #f8f2e9 0%, #efe4d6 100%);
-    background-repeat: no-repeat;
-    background-size: min(35vw, 420px), auto, auto, cover;
-    background-position: right 4vw bottom 8vh, center, center, center;
+    background-repeat: repeat, no-repeat, no-repeat, no-repeat;
+    background-size: 82px 82px, auto, auto, cover;
+    background-position: center, center, center, center;
     background-attachment: fixed;
   }
 
@@ -82,12 +82,10 @@
 
 @layer components {
   .card {
-    @apply rounded-2xl;
-    border: 1px solid var(--glass-border);
-    background: var(--glass-surface);
-    box-shadow: 0 18px 48px -32px rgba(80, 52, 33, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.5);
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
+    @apply rounded-xl;
+    border: 1px solid rgba(139, 94, 60, 0.16);
+    background: rgba(255, 251, 246, 0.82);
+    box-shadow: 0 8px 22px -20px rgba(80, 52, 33, 0.4);
   }
 
   .micro {
@@ -137,6 +135,26 @@
     @apply whitespace-nowrap rounded-full border px-3 py-1.5 text-xs font-medium text-muted transition-colors;
     border-color: rgba(139, 94, 60, 0.18);
     background: rgba(255, 251, 246, 0.56);
+  }
+
+  .menu-card {
+    border-color: rgba(139, 94, 60, 0.15);
+    background: rgba(255, 251, 246, 0.84);
+    box-shadow: 0 5px 16px -16px rgba(80, 52, 33, 0.38);
+  }
+
+  .menu-card::before {
+    content: "";
+    position: absolute;
+    inset: 10px auto 10px 0;
+    width: 2px;
+    border-radius: 9999px;
+    background: rgba(139, 94, 60, 0.42);
+  }
+
+  .menu-card:hover {
+    border-color: rgba(139, 94, 60, 0.34);
+    background: rgba(255, 255, 255, 0.92);
   }
 
   .chip:hover {
@@ -281,7 +299,6 @@
 
 @media (max-width: 640px) {
   body {
-    background-size: 210px, auto, auto, cover;
-    background-position: right -28px bottom 86px, center, center, center;
+    background-size: 68px 68px, auto, auto, cover;
   }
 }

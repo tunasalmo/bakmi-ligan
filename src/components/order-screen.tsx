@@ -201,7 +201,7 @@ export function OrderScreen() {
                           type="button"
                           onClick={() => tambah(item)}
                           disabled={!item.tersedia}
-                          className="card relative flex min-h-[74px] flex-col items-start justify-between gap-1.5 p-3 text-left transition-colors hover:border-ink/45 disabled:cursor-not-allowed disabled:opacity-45"
+                          className="menu-card relative flex min-h-[74px] flex-col items-start justify-between gap-1.5 rounded-xl border p-3 text-left transition-colors disabled:cursor-not-allowed disabled:opacity-45"
                         >
                           <span className="text-sm leading-snug">{item.nama}</span>
                           <span className="num flex w-full items-center justify-between text-xs text-muted">
