@@ -19,6 +19,11 @@ export interface Backend {
   signIn: (email: string, password: string) => Promise<SessionUser>;
   getSession: () => Promise<SessionUser | null>;
   signOut: () => Promise<void>;
+  updateAccountName: (nama: string) => Promise<SessionUser>;
+  updateAccountPassword: (
+    passwordLama: string,
+    passwordBaru: string,
+  ) => Promise<void>;
 
   listMenu: (options?: { includeInactive?: boolean }) => Promise<MenuItem[]>;
   createMenuItem: (input: MenuInput) => Promise<MenuItem>;

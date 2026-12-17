@@ -32,6 +32,8 @@ interface DemoState {
   menu: MenuItem[];
   orders: Order[];
   sessionId: string | null;
+  accountNames?: Partial<Record<Role, string>>;
+  accountPasswords?: Partial<Record<Role, string>>;
 }
 
 function kosongkan(): DemoState {
@@ -70,7 +72,9 @@ function simpan(state: DemoState): void {
 
 function sesi(state: DemoState): SessionUser | null {
   if (!state.sessionId) return null;
-  return Object.values(DEMO_USERS).find((u) => u.id === state.sessionId) ?? null;
+  const user = Object.values(DEMO_USERS).find((u) => u.id === state.sessionId);
+  if (!user) return null;
+  return { ...user, nama: state.accountNames?.[user.role] ?? user.nama };
 }
 
 function wajibSesi(state: DemoState): SessionUser {
@@ -95,9 +99,13 @@ export function createDemoBackend(): Backend {
 
     async signInDemo(role) {
       const state = baca();
+      state.accountPasswords = {
+        ...state.accountPasswords,
+        [role]: state.accountPasswords?.[role] ?? "GantiSaya123!",
+      };
       state.sessionId = DEMO_USERS[role].id;
       simpan(state);
-      return DEMO_USERS[role];
+      return { ...DEMO_USERS[role], nama: state.accountNames?.[role] ?? DEMO_USERS[role].nama };
     },
 
     async signIn() {
@@ -111,6 +119,31 @@ export function createDemoBackend(): Backend {
     async signOut() {
       const state = baca();
       state.sessionId = null;
+      simpan(state);
+    },
+
+    async updateAccountName(nama) {
+      const namaBaru = nama.trim();
+      if (!namaBaru) throw new Error("Nama tidak boleh kosong.");
+      const state = baca();
+      const user = wajibSesi(state);
+      state.accountNames = { ...state.accountNames, [user.role]: namaBaru };
+      simpan(state);
+      return { ...user, nama: namaBaru };
+    },
+
+    async updateAccountPassword(passwordLama, passwordBaru) {
+      if (passwordBaru.length < 6) throw new Error("Password baru minimal 6 karakter.");
+      const state = baca();
+      const user = wajibSesi(state);
+      const passwordSekarang = state.accountPasswords?.[user.role];
+      if (passwordLama !== passwordSekarang) {
+        throw new Error("Password lama tidak sesuai.");
+      }
+      if (passwordLama === passwordBaru) {
+        throw new Error("Password baru harus berbeda dari password lama.");
+      }
+      state.accountPasswords = { ...state.accountPasswords, [user.role]: passwordBaru };
       simpan(state);
     },
 

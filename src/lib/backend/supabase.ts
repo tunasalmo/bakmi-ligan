@@ -106,6 +106,43 @@ export function createSupabaseBackend(): Backend {
       await getSupabase().auth.signOut();
     },
 
+    async updateAccountName(nama) {
+      const namaBaru = nama.trim();
+      if (!namaBaru) throw new Error("Nama tidak boleh kosong.");
+      const { data: sesi } = await getSupabase().auth.getSession();
+      const user = sesi.session?.user;
+      if (!user) throw new Error("Sesi berakhir, silakan masuk ulang.");
+
+      const { error } = await getSupabase()
+        .from("profiles")
+        .update({ nama: namaBaru })
+        .eq("id", user.id);
+      if (error) throw new Error(pesan(error, "Gagal menyimpan nama."));
+      return profil(user.id, user.email ?? "");
+    },
+
+    async updateAccountPassword(passwordLama, passwordBaru) {
+      if (!passwordLama) throw new Error("Password lama wajib diisi.");
+      if (passwordBaru.length < 6) throw new Error("Password baru minimal 6 karakter.");
+      if (passwordLama === passwordBaru) {
+        throw new Error("Password baru harus berbeda dari password lama.");
+      }
+
+      const { data: sesi } = await getSupabase().auth.getSession();
+      const user = sesi.session?.user;
+      const email = user?.email;
+      if (!email) throw new Error("Sesi berakhir, silakan masuk ulang.");
+
+      const { error: galatVerifikasi } = await getSupabase().auth.signInWithPassword({
+        email,
+        password: passwordLama,
+      });
+      if (galatVerifikasi) throw new Error("Password lama tidak sesuai.");
+
+      const { error } = await getSupabase().auth.updateUser({ password: passwordBaru });
+      if (error) throw new Error(pesan(error, "Gagal mengganti password."));
+    },
+
     async listMenu(options) {
       let query = getSupabase()
         .from("menu_items")

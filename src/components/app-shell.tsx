@@ -10,6 +10,7 @@ const NAV = [
   { href: "/riwayat", label: "Riwayat", pendek: "Riwayat", ikon: "clock" },
   { href: "/rekap", label: "Rekap Harian", pendek: "Rekap", ikon: "chart" },
   { href: "/menu", label: "Kelola Menu", pendek: "Menu", ikon: "menu" },
+  { href: "/pengaturan", label: "Pengaturan Akun", pendek: "Akun", ikon: "settings" },
 ];
 
 function NavIcon({ name }: { name: (typeof NAV)[number]["ikon"] }) {
@@ -51,6 +52,12 @@ function NavIcon({ name }: { name: (typeof NAV)[number]["ikon"] }) {
         <>
           <path d="M5 4.5h14v15H5z" />
           <path d="M8 8h8M8 12h8m-8 4h5" />
+        </>
+      )}
+      {name === "settings" && (
+        <>
+          <circle cx="12" cy="12" r="3" />
+          <path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-2.8 2.8-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.6v.2h-4V21a1.7 1.7 0 0 0-1-1.6 1.7 1.7 0 0 0-1.9.3l-.1.1L4.2 17l.1-.1a1.7 1.7 0 0 0 .3-1.9A1.7 1.7 0 0 0 3 14H2.8v-4H3a1.7 1.7 0 0 0 1.6-1 1.7 1.7 0 0 0-.3-1.9L4.2 7l2.8-2.8.1.1a1.7 1.7 0 0 0 1.9.3 1.7 1.7 0 0 0 1-1.6v-.2h4V3a1.7 1.7 0 0 0 1 1.6 1.7 1.7 0 0 0 1.9-.3l.1-.1L19.8 7l-.1.1a1.7 1.7 0 0 0-.3 1.9 1.7 1.7 0 0 0 1.6 1h.2v4H21a1.7 1.7 0 0 0-1.6 1Z" />
         </>
       )}
     </svg>
@@ -107,10 +114,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           </nav>
 
           <div className="ml-auto flex items-center gap-3">
-            <div className="hidden text-right sm:block">
+            <Link href="/pengaturan" className="hidden text-right sm:block">
               <p className="text-sm leading-tight text-ink">{user?.nama}</p>
               <p className="micro leading-tight">{user?.role === "admin" ? "Admin" : "Kasir"}</p>
-            </div>
+            </Link>
             <button type="button" onClick={keluar} className="btn btn-sm" aria-label="Keluar">
               Keluar
             </button>
